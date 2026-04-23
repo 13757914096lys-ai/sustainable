@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>雀巢可持续发展</title>
+<style>
+/* 全局：浅米白底色 + 卡通风圆润字体 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background-color: #FFFDF5; /* 浅米白色主背景 */
+  color: #333;
+  line-height: 1.7;
+}
+
+/* 卡通登录弹窗 */
+.login-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.2);
+  backdrop-filter: blur(5px);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.login-box {
+  background: #fff;
+  width: 90%;
+  max-width: 380px;
+  padding: 40px 30px;
+  border-radius: 24px; /* 卡通大圆角 */
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+.login-box h2 {
+  font-size: 22px;
+  color: #006633;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+.login-box p {
+  color: #666;
+  margin-bottom: 30px;
+}
+.login-btn {
+  width: 100%;
+  padding: 14px;
+  background: #006633;
+  color: #fff;
+  border: none;
+  border-radius: 16px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* 导航栏（不变） */
+.nav {
+  position: sticky;
+  top: 0;
+  background: rgba(255,255,255,0.95);
+  padding: 16px 20px;
+  text-align: center;
+  font-size: 18px;
+  color: #006633;
+  font-weight: 500;
+  z-index: 10;
+}
+
+/* 首屏：雀巢品牌绿色渐变背景（无图片，永久显示） */
+.hero {
+  width: 100%;
+  height: 45vh; /* 降低高度，减少留白 */
+  background: linear-gradient(135deg, #006633, #008040); /* 雀巢官方品牌绿 */
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+.hero h1 {
+  font-size: 28px;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+.hero p {
+  max-width: 600px;
+  font-size: 16px;
+  opacity: 0.95;
+}
+
+/* 内容容器：减少内边距，紧凑饱满 */
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 30px 20px; /* 缩小上下内边距 */
+}
+.section-title {
+  text-align: center;
+  font-size: 24px;
+  color: #006633;
+  margin-bottom: 20px; /* 缩小标题间距 */
+  font-weight: 500;
+}
+
+/* ========= 卡通基地卡片：减少间距，内容饱满 ========= */
+/* 通用卡通卡片 */
+.card {
+  border-radius: 20px;
+  margin-bottom: 20px; /* 缩小卡片间距 */
+  padding: 25px; /* 缩小内边距 */
+  text-align: center;
+}
+/* 卡通图标样式 */
+.cartoon-icon {
+  font-size: 45px;
+  margin-bottom: 15px;
+}
+/* 黑龙江卡片：浅绿色 + 卡通奶牛 */
+.card-cow {
+  background-color: #E6F4EA;
+  border: 2px solid #D1E7DD;
+}
+/* 云南卡片：浅咖色 + 卡通咖啡树 */
+.card-coffee {
+  background-color: #F8EEE4;
+  border: 2px solid #F0E2D3;
+}
+
+.card h3 {
+  font-size: 22px;
+  color: #006633;
+  margin-bottom: 12px;
+}
+.card p {
+  color: #555;
+  margin-bottom: 20px;
+  font-size: 15px;
+}
+/* 卡通按钮 */
+.card-btn {
+  display: inline-block;
+  padding: 10px 24px;
+  background: #fff;
+  color: #006633;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 500;
+  border: 2px solid #006633;
+}
+.card-btn:hover {
+  background: #006633;
+  color: #fff;
+}
+
+/* 互动游戏模块：紧凑化 */
+.game-section {
+  text-align: center;
+  padding: 30px 20px;
+  background: #fff;
+  margin: 0 20px 20px;
+  border-radius: 20px;
+  border: 2px dashed #F5D0A9;
+}
+.game-section h3 {
+  font-size: 22px;
+  color: #c77d34;
+  margin-bottom: 10px;
+}
+.game-section p {
+  color: #666;
+  margin-bottom: 20px;
+}
+.game-btn {
+  padding: 12px 28px;
+  background: #c77d34;
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* 底部 */
+.footer {
+  background: #006633;
+  color: #fff;
+  text-align: center;
+  padding: 20px;
+  margin-top: 10px;
+}
+</style>
+</head>
+<body>
+
+<!-- 授权登录弹窗（不变） -->
+<div class="login-modal" id="loginModal">
+  <div class="login-box">
+    <h2>授权登录</h2>
+    <p>解锁雀巢可持续发展完整内容</p>
+    <button class="login-btn" onclick="closeModal()">确认授权</button>
+  </div>
+</div>
+
+<!-- 导航（不变） -->
+<div class="nav">雀巢 · 可持续未来</div>
+
+<!-- 首屏：雀巢品牌绿背景（无图片） -->
+<div class="hero">
+  <h1>创造共享价值 · 守护生态可持续</h1>
+  <p>雀巢以「环境、社会、经济」可持续为核心，深耕中国农业基地，推动生态循环、动物福利、社区共赢，用行动践行可持续承诺。</p>
+</div>
+
+<!-- 两大卡通基地（内容更饱满） -->
+<div class="container">
+  <div class="section-title">雀巢中国核心可持续基地</div>
+
+  <!-- 黑龙江：卡通奶牛 + 浅绿色卡片 + 原链接 -->
+  <div class="card card-cow">
+    <div class="cartoon-icon">🐄🌿</div>
+    <h3>黑龙江双城奶牛养殖基地</h3>
+    <p>雀巢黑龙江基地是中国最早的规模化奶牛养殖示范区，严格执行全球动物福利标准，打造「牧草种植-奶牛养殖-粪污资源化」生态循环模式，保护黑土地资源，为消费者提供安全、优质、可持续的奶源。</p>
+    <a href="https://www.nestle.com.cn/csv/rural_development/rural-development-dairy-development" 
+       target="_blank" class="card-btn">进入基地详情</a>
+  </div>
+
+  <!-- 云南：卡通咖啡树 + 浅咖色卡片 + 原链接 -->
+  <div class="card card-coffee">
+    <div class="cartoon-icon">🌱☕</div>
+    <h3>云南普洱咖啡种植基地</h3>
+    <p>雀巢深耕云南咖啡产业30余年，建立可持续咖啡种植体系，推广生态种植技术，助力小农户增收，保护生物多样性，让云南咖啡以可持续模式走向全球高端市场。</p>
+    <a href="https://www.nestle.com.cn/csv/rural_development/rural-development-the-nescaf%c3%a9-plan-in-china-coffee-development-in-pu-er-yunnan" 
+       target="_blank" class="card-btn">进入基地详情</a>
+  </div>
+</div>
+
+<!-- 互动积分游戏（不变） -->
+<div class="game-section">
+  <h3>☕ 咖啡趣味互动 · 赢取积分</h3>
+  <p>参与卡通咖啡游戏，完成任务兑换雀巢好礼</p>
+  <button class="game-btn" onclick="goGame()">进入游戏</button>
+</div>
+
+<!-- 底部 -->
+<div class="footer">
+  <p>Nestlé 雀巢可持续发展 © 2025</p>
+</div>
+
+<script>
+function closeModal() {
+  document.getElementById('loginModal').style.display = 'none';
+}
+function goGame() {
+  alert('进入卡通咖啡互动游戏页面');
+}
+</script>
+</body>
+</html>
